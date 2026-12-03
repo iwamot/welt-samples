@@ -1,0 +1,6 @@
+# Imports resolve from each sample, not from the root, where a directory named
+# after a framework would pass for the framework's own package.
+src = ["*"]
+
+[lint]
+extend-select = ["B", "I", "S", "UP"]
