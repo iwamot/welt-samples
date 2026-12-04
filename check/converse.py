@@ -48,16 +48,22 @@ def answer(turn: Turn, approved: bool) -> list[dict]:
     asked = turn.events
     interrupts = (asked[-1].get("outcome") or {}).get("interrupts", [])
     check("asks for one approval", len(interrupts) == 1, asked)
-    schema = interrupts[0]["responseSchema"]
-    check(
-        "asks for a boolean",
-        schema["properties"]["approved"]["type"] == "boolean",
-        asked,
-    )
+    schema = interrupts[0].get("responseSchema")
+    if schema is None:
+        # Welt answers a question that declares no answer with its Approve
+        # and Reject buttons, which send true and false.
+        payload: object = approved
+    else:
+        check(
+            "asks for a boolean",
+            schema["properties"]["approved"]["type"] == "boolean",
+            asked,
+        )
+        payload = {"approved": approved}
     response = {
         "interruptId": interrupts[0]["id"],
         "status": "resolved",
-        "payload": {"approved": approved},
+        "payload": payload,
     }
     snapshots = [e["messages"] for e in asked if e["type"] == "MESSAGES_SNAPSHOT"]
     sent = {m["id"] for m in turn.sent}
