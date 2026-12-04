@@ -1,5 +1,5 @@
 {
-  "name": "welt-sample-strands-ts",
+  "name": "welt-sample-strands-agents-ts",
   "private": true,
   "description": "A small agent on Strands Agents that speaks AG-UI, for Welt to bring to Slack.",
   "license": "MIT",

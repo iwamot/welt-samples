@@ -1026,7 +1026,7 @@ wheels = [
 ]
 
 [[package]]
-name = "welt-sample-strands-py"
+name = "welt-sample-strands-agents-py"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
