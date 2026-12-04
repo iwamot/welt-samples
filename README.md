@@ -9,8 +9,8 @@ Each directory is one agent that runs on its own, built on one framework.
 | [langgraph-py](langgraph-py) | LangGraph (Python) |
 | [mastra](mastra) | Mastra (TypeScript) |
 | [openai-agents-py](openai-agents-py) | OpenAI Agents SDK (Python) |
-| [strands-py](strands-py) | Strands Agents (Python) |
-| [strands-ts](strands-ts) | Strands Agents (TypeScript) |
+| [strands-agents-py](strands-agents-py) | Strands Agents (Python) |
+| [strands-agents-ts](strands-agents-ts) | Strands Agents (TypeScript) |
 
 ## License
 

@@ -8,7 +8,7 @@ You need Node.js 24 or later, which runs TypeScript directly, [pnpm](https://pnp
 
 ```sh
 git clone https://github.com/iwamot/welt-samples.git
-cd welt-samples/strands-ts
+cd welt-samples/strands-agents-ts
 pnpm install
 node src/main.ts
 ```

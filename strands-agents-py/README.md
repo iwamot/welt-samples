@@ -8,7 +8,7 @@ You need [uv](https://docs.astral.sh/uv/) and AWS credentials that can call a mo
 
 ```sh
 git clone https://github.com/iwamot/welt-samples.git
-cd welt-samples/strands-py
+cd welt-samples/strands-agents-py
 uv run main.py
 ```
 
