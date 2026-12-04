@@ -53,8 +53,12 @@ node check/relay.mjs "$relay_port" "$model_port" &
 ) &
 agent=$!
 
-curl --silent --fail --output /dev/null --retry 60 --retry-delay 1 \
-  --retry-connrefused "http://127.0.0.1:$agent_port/ping"
+if ! curl --silent --fail --output /dev/null --retry 60 --retry-delay 1 \
+  --retry-connrefused "http://127.0.0.1:$agent_port/ping"; then
+  echo "$sample did not answer on port $agent_port:" >&2
+  cat "$work/agent.log" >&2
+  exit 1
+fi
 kill -0 "$agent"
 
 if ! python check/converse.py "$agent_port"; then
