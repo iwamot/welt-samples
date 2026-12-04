@@ -1,0 +1,22 @@
+[project]
+name = "welt-sample-strands-py"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "ag-ui-strands==1.1.0",
+    "boto3[crt]==1.44.18",
+    "fastapi==0.165.0",
+    "strands-agents==1.69.0",
+    "uvicorn==0.55.0",
+]
+
+[dependency-groups]
+dev = ["pip-licenses==6.0.0"]
+
+[tool.uv]
+exclude-newer = "1 day"
+
+[tool.uv.audit]
+# Check the locked packages against OSV malware advisories before any sync
+# installs them, so a compromised release cannot run its install hooks here.
+malware-check = true
