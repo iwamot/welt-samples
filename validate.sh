@@ -17,7 +17,17 @@ export UV_PYTHON
 for project in */pyproject.toml; do
   sample="${project%/*}"
   uv sync --project "$sample" --locked
-  UV_PROJECT="$sample" mise run licenses python
+  if [[ "$sample" == google-adk-py ]]; then
+    # Checked by hand, as their metadata cannot be matched exactly:
+    # antlr4-python3-runtime says only "BSD" (ANTLR is BSD-3-Clause), tiktoken
+    # holds the full MIT text, and a2ui-agent-sdk and a2ui-core declare none
+    # (A2UI is Apache-2.0).
+    UV_PROJECT="$sample" mise run licenses python \
+      --ignore-package antlr4-python3-runtime --ignore-package tiktoken \
+      --ignore-package a2ui-agent-sdk --ignore-package a2ui-core
+  else
+    UV_PROJECT="$sample" mise run licenses python
+  fi
   uv audit --project "$sample" --locked
   ty check --project "$sample" --error-on-warning
   check/sample.sh "$sample"

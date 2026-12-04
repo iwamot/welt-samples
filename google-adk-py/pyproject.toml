@@ -1,0 +1,23 @@
+[project]
+name = "welt-sample-google-adk-py"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "ag-ui-adk==0.15.1",
+    "boto3[crt]==1.44.18",
+    "fastapi==0.165.0",
+    "google-adk==2.15.1",
+    "litellm==1.112.1",
+    "uvicorn==0.55.0",
+]
+
+[dependency-groups]
+dev = ["pip-licenses==6.0.0"]
+
+[tool.uv]
+exclude-newer = "1 day"
+
+[tool.uv.audit]
+# Check the locked packages against OSV malware advisories before any sync
+# installs them, so a compromised release cannot run its install hooks here.
+malware-check = true

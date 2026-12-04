@@ -43,13 +43,15 @@ node check/relay.mjs "$relay_port" "$model_port" &
 
 # The sample runs without the caller's environment, so that it has no
 # credentials to reach a real model. Bedrock's runtime goes to the relay, and
-# an OpenAI-compatible endpoint straight to aimock.
+# an OpenAI-compatible endpoint straight to aimock. LiteLLM reads Bedrock's
+# endpoint from a name of its own.
 (
   cd "$sample"
   exec env -i PATH="$PATH" HOME="$work" HOST=127.0.0.1 \
     AWS_REGION=us-east-1 \
     AWS_ACCESS_KEY_ID=check AWS_SECRET_ACCESS_KEY=check \
     AWS_ENDPOINT_URL_BEDROCK_RUNTIME="http://127.0.0.1:$relay_port" \
+    AWS_BEDROCK_RUNTIME_ENDPOINT="http://127.0.0.1:$relay_port" \
     AWS_MAX_ATTEMPTS=1 \
     "${model[@]}" "${start[@]}" >"$work/agent.log" 2>&1
 ) &
