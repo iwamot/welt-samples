@@ -1,0 +1,24 @@
+[project]
+name = "welt-sample-langgraph-py"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "ag-ui-langgraph==0.1.0",
+    "boto3[crt]==1.44.18",
+    "fastapi==0.165.0",
+    "langchain==1.5.2",
+    "langchain-aws==1.10.0",
+    "langgraph-checkpoint-aws==1.3.0",
+    "uvicorn==0.55.0",
+]
+
+[dependency-groups]
+dev = ["pip-licenses==6.0.0"]
+
+[tool.uv]
+exclude-newer = "1 day"
+
+[tool.uv.audit]
+# Check the locked packages against OSV malware advisories before any sync
+# installs them, so a compromised release cannot run its install hooks here.
+malware-check = true

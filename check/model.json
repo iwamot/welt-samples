@@ -1,0 +1,29 @@
+{
+  "fixtures": [
+    {
+      "match": { "hasToolResult": true },
+      "response": { "content": "Done." }
+    },
+    {
+      "match": { "userMessage": "sample file" },
+      "response": {
+        "toolCalls": [{ "name": "create_sample_file", "arguments": {} }]
+      }
+    },
+    {
+      "match": { "userMessage": "dangerous action" },
+      "response": {
+        "toolCalls": [
+          {
+            "name": "sample_dangerous_action",
+            "arguments": { "action": "restart staging" }
+          }
+        ]
+      }
+    },
+    {
+      "match": { "userMessage": "Hello" },
+      "response": { "content": "Hello." }
+    }
+  ]
+}
