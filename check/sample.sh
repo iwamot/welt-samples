@@ -29,7 +29,9 @@ fi
 if [[ -f "$sample/pyproject.toml" ]]; then
   start=("$PWD/$sample/.venv/bin/python" main.py)
 else
-  start=(node src/main.ts)
+  # The binary itself: a version manager's shim would look for its settings in
+  # the HOME the sample runs with, which is not the caller's.
+  start=("$(node -p process.execPath)" src/main.ts)
 fi
 
 work="$(mktemp -d)"
