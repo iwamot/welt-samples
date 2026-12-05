@@ -12,7 +12,7 @@ locked = true
 [tools]
 node = "26.14.0"
 python = "3.14.10"
-"aqua:aubepkg/aube" = "2.11.2"
+"aqua:aubepkg/aube" = "2.11.3"
 biome = "2.6.10"
 "aqua:astral-sh/ruff" = "0.17.6"
 "aqua:astral-sh/ty" = "1.0.0"
