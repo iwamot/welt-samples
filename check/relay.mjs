@@ -3,7 +3,7 @@
  *
  * - The AWS SDK for JavaScript calls Bedrock's streaming APIs over HTTP/2,
  *   and aimock serves HTTP/1.1, so the relay takes both.
- * - aimock 1.49.0 opens a text block of ConverseStream with an empty `start`,
+ * - aimock opens a text block of ConverseStream with an empty `start`,
  *   which botocore rejects, so the relay drops those frames. When aimock
  *   leaves `start` out or fills it, this is no longer needed.
  *
@@ -14,6 +14,7 @@ import { Buffer } from "node:buffer";
 import http from "node:http";
 import http2 from "node:http2";
 import net from "node:net";
+import { buffer } from "node:stream/consumers";
 
 const [port, upstream] = process.argv.slice(2).map(Number);
 const HTTP2_PREFACE = "PRI * HTTP/2.0";
@@ -60,8 +61,7 @@ function dropEmptyStarts(body) {
 }
 
 async function relay(request, response) {
-  const chunks = [];
-  for await (const chunk of request) chunks.push(chunk);
+  const sent = await buffer(request);
   const headers = Object.fromEntries(
     Object.entries(request.headers).filter(([name]) => !name.startsWith(":")),
   );
@@ -74,9 +74,7 @@ async function relay(request, response) {
       headers,
     },
     async (answer) => {
-      const parts = [];
-      for await (const part of answer) parts.push(part);
-      let body = Buffer.concat(parts);
+      let body = await buffer(answer);
       if ((answer.headers["content-type"] ?? "").includes("eventstream")) {
         body = dropEmptyStarts(body);
       }
@@ -90,7 +88,7 @@ async function relay(request, response) {
       response.end(body);
     },
   );
-  forwarded.end(Buffer.concat(chunks));
+  forwarded.end(sent);
 }
 
 /** Listen for one protocol on a port of the system's choice. */
