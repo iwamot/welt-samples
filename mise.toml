@@ -10,7 +10,7 @@ npm.package_manager = "aube"
 locked = true
 
 [tools]
-node = "26.14.0"
+node = "26.15.0"
 python = "3.14.11"
 "aqua:aubepkg/aube" = "2.11.3"
 biome = "2.6.10"
