@@ -26,8 +26,8 @@ importers:
         specifier: 5.0.156
         version: 5.0.156(zod@4.6.7)
       '@aws-sdk/credential-providers':
-        specifier: 3.1186.0
-        version: 3.1186.0
+        specifier: 3.1187.0
+        version: 3.1187.0
       '@mastra/client-js':
         specifier: 1.63.0
         version: 1.63.0(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(rxjs@7.8.1)(zod@4.6.7)
@@ -55,7 +55,7 @@ importers:
         version: 0.0.5
       '@ag-ui/aws-strands':
         specifier: 1.0.3
-        version: 1.0.3(@ag-ui/a2ui-toolkit@0.0.5)(@ag-ui/client@1.0.5(zod@4.6.7))(@ag-ui/core@1.0.5(zod@4.6.7))(@ag-ui/encoder@1.0.5(zod@4.6.7))(@strands-agents/sdk@1.28.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1186.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7))(express@5.3.0)
+        version: 1.0.3(@ag-ui/a2ui-toolkit@0.0.5)(@ag-ui/client@1.0.5(zod@4.6.7))(@ag-ui/core@1.0.5(zod@4.6.7))(@ag-ui/encoder@1.0.5(zod@4.6.7))(@strands-agents/sdk@1.28.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1187.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7))(express@5.3.0)
       '@ag-ui/client':
         specifier: 1.0.5
         version: 1.0.5(zod@4.6.7)
@@ -66,11 +66,11 @@ importers:
         specifier: 1.0.5
         version: 1.0.5(zod@4.6.7)
       '@aws-sdk/client-s3':
-        specifier: 3.1186.0
-        version: 3.1186.0
+        specifier: 3.1187.0
+        version: 3.1187.0
       '@strands-agents/sdk':
         specifier: 1.28.0
-        version: 1.28.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1186.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7)
+        version: 1.28.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1187.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7)
       express:
         specifier: 5.3.0
         version: 5.3.0
@@ -243,8 +243,8 @@ packages:
     resolution: {integrity: sha512-Yc/gc250dmkEVrAzlNrt7TBuL7zPG99KWUBMs1ynq4F8OMI2dlSsuDA5gFL+M4WcYCr+mcVana5H16Li0uFbZQ==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/client-s3@3.1186.0':
-    resolution: {integrity: sha512-W1cFauCb/lz1tWgvt01jHex8Ro2hOBAAdHrxjg8eeqdPWzZxncZAtC0Kl5FUOMmWkAll79K00w1p8n2CH1bM1A==}
+  '@aws-sdk/client-s3@3.1187.0':
+    resolution: {integrity: sha512-KGqpN9qpleEd/M5VgPfBdevubhOaXyHn+50KpNOMcoNty/VaCt4QCbrtvGlq10fmmuU55rm5HVSvbj+0k03s+Q==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/core@3.981.2':
@@ -323,8 +323,8 @@ packages:
     resolution: {integrity: sha512-77+EJoxk3zV3osIHq3jpMDdwnqlx24xuT2GQ+QPYaudRekXcQ6tdJho4E93eLDig0DTyXtzGxK+3HrOYXN4Y5w==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/credential-providers@3.1186.0':
-    resolution: {integrity: sha512-+XzneBjJoJIeNHqINDdV9fNiMCYULD5YmuYOUAQJx2ymxCZvjuFgmiLhu8mzn7fmvMgbr9nzmkvq/8RXsrynMg==}
+  '@aws-sdk/credential-providers@3.1187.0':
+    resolution: {integrity: sha512-VM/oJeMcXKg7DyfXcXd0S2fxnd+FytAyRqps6w/TOEs4z4XQmwCBOlqd4rqyazGTbeZsANnyO+UFkaefi8LuGQ==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/dynamodb-codec@3.973.61':
@@ -1617,13 +1617,13 @@ snapshots:
 
   '@ag-ui/a2ui-toolkit@0.0.5': {}
 
-  '@ag-ui/aws-strands@1.0.3(@ag-ui/a2ui-toolkit@0.0.5)(@ag-ui/client@1.0.5(zod@4.6.7))(@ag-ui/core@1.0.5(zod@4.6.7))(@ag-ui/encoder@1.0.5(zod@4.6.7))(@strands-agents/sdk@1.28.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1186.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7))(express@5.3.0)':
+  '@ag-ui/aws-strands@1.0.3(@ag-ui/a2ui-toolkit@0.0.5)(@ag-ui/client@1.0.5(zod@4.6.7))(@ag-ui/core@1.0.5(zod@4.6.7))(@ag-ui/encoder@1.0.5(zod@4.6.7))(@strands-agents/sdk@1.28.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1187.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7))(express@5.3.0)':
     dependencies:
       '@ag-ui/a2ui-toolkit': 0.0.5
       '@ag-ui/client': 1.0.5(zod@4.6.7)
       '@ag-ui/core': 1.0.5(zod@4.6.7)
       '@ag-ui/encoder': 1.0.5(zod@4.6.7)
-      '@strands-agents/sdk': 1.28.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1186.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7)
+      '@strands-agents/sdk': 1.28.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1187.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7)
       zod: 4.6.7
     optionalDependencies:
       express: 5.3.0
@@ -1769,7 +1769,7 @@ snapshots:
       '@smithy/types': 4.20.0
       tslib: 2.9.1
 
-  '@aws-sdk/client-s3@3.1186.0':
+  '@aws-sdk/client-s3@3.1187.0':
     dependencies:
       '@aws-sdk/checksums': 3.1002.8
       '@aws-sdk/core': 3.981.3
@@ -1981,7 +1981,7 @@ snapshots:
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
-  '@aws-sdk/credential-providers@3.1186.0':
+  '@aws-sdk/credential-providers@3.1187.0':
     dependencies:
       '@aws-sdk/core': 3.981.3
       '@aws-sdk/credential-provider-cognito-identity': 3.972.86
@@ -2383,7 +2383,7 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@strands-agents/sdk@1.28.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1186.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7)':
+  '@strands-agents/sdk@1.28.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1187.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7)':
     dependencies:
       '@aws-sdk/client-bedrock-runtime': 3.1184.0
       '@aws-sdk/credential-provider-node': 3.972.100
@@ -2400,7 +2400,7 @@ snapshots:
     optionalDependencies:
       '@a2a-js/sdk': 0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0)
       '@ai-sdk/provider': 3.0.19
-      '@aws-sdk/client-s3': 3.1186.0
+      '@aws-sdk/client-s3': 3.1187.0
       '@smithy/types': 4.20.0
       express: 5.3.0
 
