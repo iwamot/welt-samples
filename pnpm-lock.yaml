@@ -54,8 +54,8 @@ importers:
         specifier: 0.0.5
         version: 0.0.5
       '@ag-ui/aws-strands':
-        specifier: 1.0.2
-        version: 1.0.2(@ag-ui/a2ui-toolkit@0.0.5)(@ag-ui/client@1.0.5(zod@4.6.7))(@ag-ui/core@1.0.5(zod@4.6.7))(@ag-ui/encoder@1.0.5(zod@4.6.7))(@strands-agents/sdk@1.28.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1186.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7))(express@5.3.0)
+        specifier: 1.0.3
+        version: 1.0.3(@ag-ui/a2ui-toolkit@0.0.5)(@ag-ui/client@1.0.5(zod@4.6.7))(@ag-ui/core@1.0.5(zod@4.6.7))(@ag-ui/encoder@1.0.5(zod@4.6.7))(@strands-agents/sdk@1.28.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1186.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7))(express@5.3.0)
       '@ag-ui/client':
         specifier: 1.0.5
         version: 1.0.5(zod@4.6.7)
@@ -123,8 +123,8 @@ packages:
   '@ag-ui/a2ui-toolkit@0.0.5':
     resolution: {integrity: sha512-klYOXh+L+X8yM0EdrHJGrKmh7G1bKBvO/Zo4ryl6w5JlkXCrqkCeiSLtwB3UeN2Z1w61y1eMmzWn92q9c4/D8w==}
 
-  '@ag-ui/aws-strands@1.0.2':
-    resolution: {integrity: sha512-ylAQLn23NSHafId9tb2AUZD8h8JUJAXyLUfCRNgUVlyEoDcdnbwEUOxr2bh6hxXDR6KjTkLWz8KNhOeZn9qcZA==}
+  '@ag-ui/aws-strands@1.0.3':
+    resolution: {integrity: sha512-9wrl/CGVs6B6s3yGPap7e7f10hNAB7qVtXBcC6ZIFLwlZc07spLVNE9oyjWG8JDPPZQgWaCTWbuc7xt4g/HeiQ==}
     peerDependencies:
       '@ag-ui/a2ui-toolkit': '>=0.0.3'
       '@ag-ui/client': '>=1.0.0'
@@ -1615,7 +1615,7 @@ snapshots:
 
   '@ag-ui/a2ui-toolkit@0.0.5': {}
 
-  '@ag-ui/aws-strands@1.0.2(@ag-ui/a2ui-toolkit@0.0.5)(@ag-ui/client@1.0.5(zod@4.6.7))(@ag-ui/core@1.0.5(zod@4.6.7))(@ag-ui/encoder@1.0.5(zod@4.6.7))(@strands-agents/sdk@1.28.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1186.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7))(express@5.3.0)':
+  '@ag-ui/aws-strands@1.0.3(@ag-ui/a2ui-toolkit@0.0.5)(@ag-ui/client@1.0.5(zod@4.6.7))(@ag-ui/core@1.0.5(zod@4.6.7))(@ag-ui/encoder@1.0.5(zod@4.6.7))(@strands-agents/sdk@1.28.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1186.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7))(express@5.3.0)':
     dependencies:
       '@ag-ui/a2ui-toolkit': 0.0.5
       '@ag-ui/client': 1.0.5(zod@4.6.7)
