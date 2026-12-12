@@ -6,7 +6,7 @@ dependencies = [
     "ag-ui-adk==0.15.1",
     "boto3[crt]==1.44.21",
     "fastapi==0.166.0",
-    "google-adk==2.16.0",
+    "google-adk==2.16.1",
     "litellm==1.113.0",
     "uvicorn==0.56.0",
 ]
