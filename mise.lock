@@ -1109,10 +1109,10 @@ checksum = "sha256:879421a4c4fc4c77a55c8e12ac1e1dadb3c4d4a52292d89d86a853468ba97
 url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip"
 
 [[tools."npm:@copilotkit/aimock"]]
-version = "1.50.3"
-aube = { path = ".mise/locks/npm-copilotkit-aimock/1.50.3", digest = "sha256:961064ea88c28c60bea27304cde92db60597630691e63ab4b4cd9ea36969c174" }
+version = "1.51.0"
+aube = { path = ".mise/locks/npm-copilotkit-aimock/1.51.0", digest = "sha256:6b06ab8455bd5128df6305000d9e61a94c61552db9e63c3d84c3b274d6bededb" }
 backend = "npm:@copilotkit/aimock"
-specifiers = ["1.50.3"]
+specifiers = ["1.51.0"]
 
 [[tools.python]]
 version = "3.14.11"
