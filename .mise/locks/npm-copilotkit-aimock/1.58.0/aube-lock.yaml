@@ -9,13 +9,13 @@ importers:
   .:
     dependencies:
       '@copilotkit/aimock':
-        specifier: 1.56.0
-        version: 1.56.0
+        specifier: 1.58.0
+        version: 1.58.0
 
 packages:
 
-  '@copilotkit/aimock@1.56.0':
-    resolution: {integrity: sha512-i7uvkVmdI8i7SkSUPp/IFS+iXW2jhKgzvUpBjfEYVRWaMw7+2a9UeWnjU4mCk8xBu3ZYlQfesBmH6EGaQ+qLiQ==}
+  '@copilotkit/aimock@1.58.0':
+    resolution: {integrity: sha512-vurU/YpJ/KpUKia2R84bV3g397VF7tK9KGVtNGL6cfMibHKYZUWbwoa8pcumS8EDPD4nqdAqzlbhiUPXQjFVQA==}
     engines: {node: '>=20.15.0'}
     hasBin: true
     peerDependencies:
@@ -29,4 +29,4 @@ packages:
 
 snapshots:
 
-  '@copilotkit/aimock@1.56.0': {}
+  '@copilotkit/aimock@1.58.0': {}
