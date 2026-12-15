@@ -5,7 +5,7 @@ requires-python = ">=3.14"
 dependencies = [
     "ag-ui-adk==0.15.1",
     "boto3[crt]==1.44.23",
-    "fastapi==0.168.0",
+    "fastapi==0.168.1",
     "google-adk==2.16.1",
     "litellm==1.113.4",
     "uvicorn==0.57.0",
