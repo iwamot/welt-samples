@@ -8,7 +8,7 @@ dependencies = [
     "fastapi==0.168.0",
     "google-adk==2.16.1",
     "litellm==1.113.4",
-    "uvicorn==0.56.0",
+    "uvicorn==0.57.0",
 ]
 
 [dependency-groups]
