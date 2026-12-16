@@ -7,7 +7,7 @@ dependencies = [
     "boto3[crt]==1.45.0",
     "fastapi==0.168.1",
     "google-adk==2.16.1",
-    "litellm==1.113.4",
+    "litellm==1.113.5",
     "uvicorn==0.57.0",
 ]
 
