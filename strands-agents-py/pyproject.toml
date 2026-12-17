@@ -7,7 +7,7 @@ dependencies = [
     "boto3[crt]==1.45.1",
     "fastapi==0.168.1",
     "strands-agents==1.70.0",
-    "uvicorn==0.57.0",
+    "uvicorn==0.58.0",
 ]
 
 [dependency-groups]
