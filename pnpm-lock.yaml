@@ -23,8 +23,8 @@ importers:
         specifier: 2.1.1
         version: 2.1.1(@ag-ui/client@1.0.5(zod@4.6.7))(@ag-ui/core@1.0.5(zod@4.6.7))(@mastra/client-js@1.65.0(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(rxjs@7.8.1)(zod@4.6.7))(@mastra/core@1.89.0(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(rxjs@7.8.1)(zod@4.6.7))
       '@ai-sdk/amazon-bedrock':
-        specifier: 5.0.162
-        version: 5.0.162(zod@4.6.7)
+        specifier: 5.0.163
+        version: 5.0.163(zod@4.6.7)
       '@aws-sdk/credential-providers':
         specifier: 3.1190.0
         version: 3.1190.0
@@ -179,8 +179,8 @@ packages:
     peerDependencies:
       zod: ^3.25.18 || ^4.0.0
 
-  '@ai-sdk/amazon-bedrock@5.0.162':
-    resolution: {integrity: sha512-+QiApa5K8T3wmvYkWsgT7tWTJo+T+Dp6wJrxf4FGA4iX4JUi8txp4hF4gnbiUO5vVE2LFfJbqGSryBliTMIj7A==}
+  '@ai-sdk/amazon-bedrock@5.0.163':
+    resolution: {integrity: sha512-gbAecVjpzQWx9HvqG4eAYGVhklQ1DCYIVKy29FKxuTa6VnnSXVnoraQkHkpDKFPO3i+sqzkgItpfUHggTAjaAQ==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -191,8 +191,8 @@ packages:
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/openai@4.0.135':
-    resolution: {integrity: sha512-cN23lQqT5mFdjD/LcXmPb3R0TREuGv/LxU4ISYVLkIu0sKPWF4SPrwBzlpM1FwdbvGwbRakEMmnYY6zrrXAZ9w==}
+  '@ai-sdk/openai@4.0.136':
+    resolution: {integrity: sha512-ivbQakuvInsF5F9Sid/Sn8OceUTTYK2wGz1Z+g/vJdA3Wvqmuq7Xf8pgGIqOW1JkWKgV5J3huqiZII+UnjPlDw==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -1670,10 +1670,10 @@ snapshots:
       '@protobuf-ts/protoc': 2.11.1
       zod: 4.6.7
 
-  '@ai-sdk/amazon-bedrock@5.0.162(zod@4.6.7)':
+  '@ai-sdk/amazon-bedrock@5.0.163(zod@4.6.7)':
     dependencies:
       '@ai-sdk/anthropic': 4.0.121(zod@4.6.7)
-      '@ai-sdk/openai': 4.0.135(zod@4.6.7)
+      '@ai-sdk/openai': 4.0.136(zod@4.6.7)
       '@ai-sdk/provider': 4.0.41
       '@ai-sdk/provider-utils': 5.0.93(zod@4.6.7)
       '@smithy/eventstream-codec': 4.5.2
@@ -1687,7 +1687,7 @@ snapshots:
       '@ai-sdk/provider-utils': 5.0.93(zod@4.6.7)
       zod: 4.6.7
 
-  '@ai-sdk/openai@4.0.135(zod@4.6.7)':
+  '@ai-sdk/openai@4.0.136(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider': 4.0.41
       '@ai-sdk/provider-utils': 5.0.93(zod@4.6.7)
