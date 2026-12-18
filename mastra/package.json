@@ -13,7 +13,7 @@
     "@ag-ui/core": "1.0.5",
     "@ag-ui/encoder": "1.0.5",
     "@ag-ui/mastra": "2.1.1",
-    "@ai-sdk/amazon-bedrock": "5.0.164",
+    "@ai-sdk/amazon-bedrock": "5.0.165",
     "@aws-sdk/credential-providers": "3.1192.0",
     "@mastra/client-js": "1.65.0",
     "@mastra/core": "1.89.0",
