@@ -17,7 +17,7 @@ wheels = [
 
 [[package]]
 name = "ag-ui-langgraph"
-version = "0.1.0"
+version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ag-ui-a2ui-toolkit" },
@@ -27,9 +27,9 @@ dependencies = [
     { name = "langgraph" },
     { name = "pydantic" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4b/fe/8c2439aaf133a81fb843a0fd651f04680e6063f7d07699a9d924228d37d9/ag_ui_langgraph-0.1.0.tar.gz", hash = "sha256:faa6b6dc4e7452f8a94f74ad6960b7f1333554fdcb6ea28e08484e83f9cbe6e8", size = 423186, upload-time = "2026-11-27T22:38:28.599Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/09/b1/ed455acf11a6e2342832066f8883003e3fd0864bd07f98d4690df91697e6/ag_ui_langgraph-0.2.0.tar.gz", hash = "sha256:1e8c96f71af2089d5d89e057390532f84f453ee50d297caddfc356229c9ef4df", size = 446059, upload-time = "2026-12-20T23:47:04.583Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/17/11/8b4d1584db76c765a3a8daaf0b5d519b8c7806dac3b68655318643cc36ce/ag_ui_langgraph-0.1.0-py3-none-any.whl", hash = "sha256:b550e0275fe0cd60a103337bd62f53cc65706f3097ab8db99eca69c53df2c429", size = 123642, upload-time = "2026-11-27T22:38:27.642Z" },
+    { url = "https://files.pythonhosted.org/packages/91/5e/76f55ce16443a2182c5f88eb3d6cee382c6c10f8faa227237e87b261301c/ag_ui_langgraph-0.2.0-py3-none-any.whl", hash = "sha256:d0b30b47d8116a903e6921d77e84a638c880a9a42cb6b4d549df79f8bdf3f0f8", size = 129423, upload-time = "2026-12-20T23:47:03.447Z" },
 ]
 
 [[package]]
@@ -1190,7 +1190,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "ag-ui-langgraph", specifier = "==0.1.0" },
+    { name = "ag-ui-langgraph", specifier = "==0.2.0" },
     { name = "boto3", extras = ["crt"], specifier = "==1.45.5" },
     { name = "fastapi", specifier = "==0.168.3" },
     { name = "langchain", specifier = "==1.7.0" },
