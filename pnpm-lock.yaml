@@ -23,8 +23,8 @@ importers:
         specifier: 2.1.1
         version: 2.1.1(@ag-ui/client@1.0.6(zod@4.6.7))(@ag-ui/core@1.0.6(zod@4.6.7))(@mastra/client-js@1.66.1(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(rxjs@7.8.1)(zod@4.6.7))(@mastra/core@1.91.0(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(rxjs@7.8.1)(zod@4.6.7))
       '@ai-sdk/amazon-bedrock':
-        specifier: 5.0.169
-        version: 5.0.169(zod@4.6.7)
+        specifier: 5.0.170
+        version: 5.0.170(zod@4.6.7)
       '@aws-sdk/credential-providers':
         specifier: 3.1194.0
         version: 3.1194.0
@@ -179,20 +179,20 @@ packages:
     peerDependencies:
       zod: ^3.25.18 || ^4.0.0
 
-  '@ai-sdk/amazon-bedrock@5.0.169':
-    resolution: {integrity: sha512-dTiBkrXgVLfNZO743wxGSmKBWJ7IqPi8c0+3bqUamJI6Ay1hSMTc8hQNAHNd0/Ln0vdsFaTtpQsaao5dGxGYYg==}
+  '@ai-sdk/amazon-bedrock@5.0.170':
+    resolution: {integrity: sha512-hq6IkoHaQ72fCvi5/iOZuziyaMBqcbukkuXx4p+1/pSQgnaD6VUXrZbweWUhlE7LJHFUG9pVp8CXnGNqA1mBvg==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/anthropic@4.0.126':
-    resolution: {integrity: sha512-XxEpScftg7EmzA2SHBbE5HTn6jzUXvhAhM7WPQ7zST2eXofpLfffAu3TW98I82ytZDaD2fsteMZN0aBXQRwfnQ==}
+  '@ai-sdk/anthropic@4.0.127':
+    resolution: {integrity: sha512-xo74LjBLk4HirzCS8GmQSqngZv8+CXQ9MEsYVFlfAFew2y8PQhFnmNdmtSDC+ehcxWWMBj2l41c5lsy+c5GSdg==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/openai@4.0.142':
-    resolution: {integrity: sha512-TBYIIWWE/vuso81gznVD5Stad5fXyewZhWsA1P92LV/Oy2/7EU6sWD+SQB/4s4tAhVlBH41sbgWMR+OLGoKO2Q==}
+  '@ai-sdk/openai@4.0.143':
+    resolution: {integrity: sha512-oOTeHQ2GNw4BoIvi8KbvrLWt6AsnB+n5cZnilH+XemARfMCUSQ/nutO6H2RVrDGc+DMAH0OAQT//9hBpRR9Buw==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -209,8 +209,8 @@ packages:
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/provider-utils@5.0.97':
-    resolution: {integrity: sha512-SUBX9+v7SZf1M10u0SwppsEMxe9AMlD4pMlWwDrIjO8IMSuZ5z2ka+oEIXPBL4kVkJdjmIofWBcqOaloptkqIQ==}
+  '@ai-sdk/provider-utils@5.0.98':
+    resolution: {integrity: sha512-p2vDkPKt9n/8OuP7LNnZWuNHKADkmEvkCZC0mZStFFduf4wdiAzKjBEogJfzYRzHQeLnmJVM5sV8Gn7ln/O1dw==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -1568,7 +1568,6 @@ snapshots:
     optionalDependencies:
       '@bufbuild/protobuf': 2.17.0
       express: 5.3.0
-    optional: true
 
   '@a2a-js/sdk@1.0.1(@bufbuild/protobuf@2.17.0)(express@5.3.0)':
     dependencies:
@@ -1632,27 +1631,27 @@ snapshots:
       '@bufbuild/protobuf': 2.17.0
       zod: 4.6.7
 
-  '@ai-sdk/amazon-bedrock@5.0.169(zod@4.6.7)':
+  '@ai-sdk/amazon-bedrock@5.0.170(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/anthropic': 4.0.126(zod@4.6.7)
-      '@ai-sdk/openai': 4.0.142(zod@4.6.7)
+      '@ai-sdk/anthropic': 4.0.127(zod@4.6.7)
+      '@ai-sdk/openai': 4.0.143(zod@4.6.7)
       '@ai-sdk/provider': 4.0.43
-      '@ai-sdk/provider-utils': 5.0.97(zod@4.6.7)
+      '@ai-sdk/provider-utils': 5.0.98(zod@4.6.7)
       '@smithy/eventstream-codec': 4.5.2
       '@smithy/util-utf8': 4.5.2
       aws4fetch: 1.0.20
       zod: 4.6.7
 
-  '@ai-sdk/anthropic@4.0.126(zod@4.6.7)':
+  '@ai-sdk/anthropic@4.0.127(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider': 4.0.43
-      '@ai-sdk/provider-utils': 5.0.97(zod@4.6.7)
+      '@ai-sdk/provider-utils': 5.0.98(zod@4.6.7)
       zod: 4.6.7
 
-  '@ai-sdk/openai@4.0.142(zod@4.6.7)':
+  '@ai-sdk/openai@4.0.143(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider': 4.0.43
-      '@ai-sdk/provider-utils': 5.0.97(zod@4.6.7)
+      '@ai-sdk/provider-utils': 5.0.98(zod@4.6.7)
       zod: 4.6.7
 
   '@ai-sdk/provider-utils@4.0.69(zod@4.6.7)':
@@ -1671,7 +1670,7 @@ snapshots:
       eventsource-parser: 3.1.1
       zod: 4.6.7
 
-  '@ai-sdk/provider-utils@5.0.97(zod@4.6.7)':
+  '@ai-sdk/provider-utils@5.0.98(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider': 4.0.43
       '@standard-schema/spec': 1.1.0
