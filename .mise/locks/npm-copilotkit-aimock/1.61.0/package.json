@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "@copilotkit/aimock": "1.60.0"
+    "@copilotkit/aimock": "1.61.0"
   }
 }

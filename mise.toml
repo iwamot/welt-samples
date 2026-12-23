@@ -17,7 +17,7 @@ biome = "2.6.11"
 "aqua:astral-sh/ruff" = "0.17.8"
 "aqua:astral-sh/ty" = "1.5.0"
 "aqua:astral-sh/uv" = "0.14.0"
-"npm:@copilotkit/aimock" = "1.60.0"
+"npm:@copilotkit/aimock" = "1.61.0"
 
 [task_config]
 includes = [
