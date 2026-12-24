@@ -17,8 +17,8 @@ importers:
         specifier: 1.0.7
         version: 1.0.7(zod@4.6.7)
       '@ag-ui/encoder':
-        specifier: 1.0.6
-        version: 1.0.6(zod@4.6.7)
+        specifier: 1.0.7
+        version: 1.0.7(zod@4.6.7)
       '@ag-ui/mastra':
         specifier: 2.1.1
         version: 2.1.1(@ag-ui/client@1.0.7(zod@4.6.7))(@ag-ui/core@1.0.7(zod@4.6.7))(@mastra/client-js@1.66.1(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(rxjs@7.8.1)(zod@4.6.7))(@mastra/core@1.91.0(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(rxjs@7.8.1)(zod@4.6.7))
@@ -55,7 +55,7 @@ importers:
         version: 0.0.5
       '@ag-ui/aws-strands':
         specifier: 1.0.3
-        version: 1.0.3(@ag-ui/a2ui-toolkit@0.0.5)(@ag-ui/client@1.0.7(zod@4.6.7))(@ag-ui/core@1.0.7(zod@4.6.7))(@ag-ui/encoder@1.0.6(zod@4.6.7))(@strands-agents/sdk@1.29.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1195.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7))(express@5.3.0)
+        version: 1.0.3(@ag-ui/a2ui-toolkit@0.0.5)(@ag-ui/client@1.0.7(zod@4.6.7))(@ag-ui/core@1.0.7(zod@4.6.7))(@ag-ui/encoder@1.0.7(zod@4.6.7))(@strands-agents/sdk@1.29.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1195.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7))(express@5.3.0)
       '@ag-ui/client':
         specifier: 1.0.7
         version: 1.0.7(zod@4.6.7)
@@ -63,8 +63,8 @@ importers:
         specifier: 1.0.7
         version: 1.0.7(zod@4.6.7)
       '@ag-ui/encoder':
-        specifier: 1.0.6
-        version: 1.0.6(zod@4.6.7)
+        specifier: 1.0.7
+        version: 1.0.7(zod@4.6.7)
       '@aws-sdk/client-s3':
         specifier: 3.1195.0
         version: 3.1195.0
@@ -147,14 +147,6 @@ packages:
     peerDependencies:
       zod: ^3.25.18 || ^4.0.0
 
-  '@ag-ui/core@1.0.6':
-    resolution: {integrity: sha512-R3g9Jqbo2YzxbLMGkafkcUdZL/9Kjgp1LxrmyxfHxQGprGmiVc1vEIb23q8EyONtkHwpZABAM/TkxyK3Z3n+BA==}
-    peerDependencies:
-      zod: ^3.25.18 || ^4.0.0
-    peerDependenciesMeta:
-      zod:
-        optional: true
-
   '@ag-ui/core@1.0.7':
     resolution: {integrity: sha512-yN4ArEmnS+Asm9WTOuKIi1XXakaciKa71DlRoYo4PamtrbaEnwfCzqo2lAwcQxl6fxrxGZ2jSWqdMLTMjbh4Xw==}
     peerDependencies:
@@ -162,11 +154,6 @@ packages:
     peerDependenciesMeta:
       zod:
         optional: true
-
-  '@ag-ui/encoder@1.0.6':
-    resolution: {integrity: sha512-K7ZfM3ki7MU5MFk6o4zARnrT8AF8PWtG48cqgW7wkrEDEaZdIhRcUUC+llD8A5Q0C5Rthbwd5vfgbGFmi7IQAQ==}
-    peerDependencies:
-      zod: ^3.25.18 || ^4.0.0
 
   '@ag-ui/encoder@1.0.7':
     resolution: {integrity: sha512-j/I7/L5FpwdFJ0K178iSgPUtZ1RK2v/b4pvyLJmhPlkfx1R0XRlJBtOB51GQR0X3fzA1fZAwuDTfy0+UFZmhfA==}
@@ -186,11 +173,6 @@ packages:
         optional: true
       '@mastra/client-js':
         optional: true
-
-  '@ag-ui/proto@1.0.6':
-    resolution: {integrity: sha512-D4eu3zvUfJCEuwiolursFZhXgC9UUDfQ6EceGTnsW8HrajmNMBLHWG6FjIgGZgZj1foYWeYP8GDMYc7ITbwWkg==}
-    peerDependencies:
-      zod: ^3.25.18 || ^4.0.0
 
   '@ag-ui/proto@1.0.7':
     resolution: {integrity: sha512-h2yL07GyPcMhuRxE2BF7/adSl28ybZc9+hDFe6ZCRaY6W0ACEz0G7R8gcIUFQ9M3MUQoqpiQlzm8/gL666FwAg==}
@@ -1597,12 +1579,12 @@ snapshots:
 
   '@ag-ui/a2ui-toolkit@0.0.5': {}
 
-  '@ag-ui/aws-strands@1.0.3(@ag-ui/a2ui-toolkit@0.0.5)(@ag-ui/client@1.0.7(zod@4.6.7))(@ag-ui/core@1.0.7(zod@4.6.7))(@ag-ui/encoder@1.0.6(zod@4.6.7))(@strands-agents/sdk@1.29.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1195.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7))(express@5.3.0)':
+  '@ag-ui/aws-strands@1.0.3(@ag-ui/a2ui-toolkit@0.0.5)(@ag-ui/client@1.0.7(zod@4.6.7))(@ag-ui/core@1.0.7(zod@4.6.7))(@ag-ui/encoder@1.0.7(zod@4.6.7))(@strands-agents/sdk@1.29.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1195.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7))(express@5.3.0)':
     dependencies:
       '@ag-ui/a2ui-toolkit': 0.0.5
       '@ag-ui/client': 1.0.7(zod@4.6.7)
       '@ag-ui/core': 1.0.7(zod@4.6.7)
-      '@ag-ui/encoder': 1.0.6(zod@4.6.7)
+      '@ag-ui/encoder': 1.0.7(zod@4.6.7)
       '@strands-agents/sdk': 1.29.0(@a2a-js/sdk@0.3.14(@bufbuild/protobuf@2.17.0)(express@5.3.0))(@ai-sdk/provider@3.0.19)(@aws-sdk/client-s3@3.1195.0)(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.10.0)(@smithy/types@4.20.0)(express@5.3.0)(zod@4.6.7)
       zod: 4.6.7
     optionalDependencies:
@@ -1621,18 +1603,8 @@ snapshots:
       uuid: 11.1.1
       zod: 4.6.7
 
-  '@ag-ui/core@1.0.6(zod@4.6.7)':
-    optionalDependencies:
-      zod: 4.6.7
-
   '@ag-ui/core@1.0.7(zod@4.6.7)':
     optionalDependencies:
-      zod: 4.6.7
-
-  '@ag-ui/encoder@1.0.6(zod@4.6.7)':
-    dependencies:
-      '@ag-ui/core': 1.0.6(zod@4.6.7)
-      '@ag-ui/proto': 1.0.6(zod@4.6.7)
       zod: 4.6.7
 
   '@ag-ui/encoder@1.0.7(zod@4.6.7)':
@@ -1652,12 +1624,6 @@ snapshots:
       zod: 4.6.7
     optionalDependencies:
       '@mastra/client-js': 1.66.1(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(rxjs@7.8.1)(zod@4.6.7)
-
-  '@ag-ui/proto@1.0.6(zod@4.6.7)':
-    dependencies:
-      '@ag-ui/core': 1.0.6(zod@4.6.7)
-      '@bufbuild/protobuf': 2.17.0
-      zod: 4.6.7
 
   '@ag-ui/proto@1.0.7(zod@4.6.7)':
     dependencies:
