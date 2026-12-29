@@ -1,11 +1,17 @@
 """Talk to a running sample as Welt does, and fail where a reply falls short.
 
-Usage: python check/converse.py PORT
+Usage: python check/converse.py PORT [ask FILE [SIZE] | resume FILE]
+
+`ask` has a run stop for approval and writes it to FILE, SIZE characters long,
+and `resume` answers it, from another process of the sample if it was started
+again in between. Without either, holds a whole conversation.
 """
 
 import json
 import sys
 from http.client import HTTPConnection
+from pathlib import Path
+from typing import Self
 from uuid import uuid4
 
 PORT = int(sys.argv[1])
@@ -37,6 +43,13 @@ class Turn:
         self.thread = f"check-{uuid4().hex}"
         self.sent = [{"id": uuid4().hex, "role": "user", "content": text}]
         self.events = send(self.thread, messages=self.sent)
+
+    @classmethod
+    def read(cls, path: Path) -> Self:
+        """Give a turn that was written to a file."""
+        turn = cls.__new__(cls)
+        vars(turn).update(json.loads(path.read_text()))
+        return turn
 
 
 def answer(turn: Turn, approved: bool) -> list[dict]:
@@ -93,18 +106,47 @@ def check(what: str, passed: bool, events: list[dict]) -> None:
     print(f"ok: {what}")
 
 
-reply = Turn("@alice: Hello").events
-check("replies", text(reply) == "Hello.", reply)
+def converse() -> None:
+    """Hold a conversation of every kind of turn."""
+    reply = Turn("@alice: Hello").events
+    check("replies", text(reply) == "Hello.", reply)
 
-reply = Turn("@alice: Give me a sample file").events
-files = [e["value"]["name"] for e in reply if e.get("name") == "welt.file"]
-check("hands over the file", files == ["sample.csv"], reply)
-check("goes on after a tool", text(reply) == "Done.", reply)
+    reply = Turn("@alice: Give me a sample file").events
+    files = [e["value"]["name"] for e in reply if e.get("name") == "welt.file"]
+    check("hands over the file", files == ["sample.csv"], reply)
+    check("goes on after a tool", text(reply) == "Done.", reply)
 
-reply = answer(Turn("@alice: Run a dangerous action"), approved=True)
-check("runs an approved call", "Ran: restart staging" in result(reply), reply)
-check("goes on after an approval", text(reply) == "Done.", reply)
+    reply = answer(Turn("@alice: Run a dangerous action"), approved=True)
+    check("runs an approved call", "Ran: restart staging" in result(reply), reply)
+    check("goes on after an approval", text(reply) == "Done.", reply)
 
-reply = answer(Turn("@alice: Run a dangerous action"), approved=False)
-check("does not run a rejected call", "Ran:" not in result(reply), reply)
-check("goes on after a rejection", text(reply) == "Done.", reply)
+    reply = answer(Turn("@alice: Run a dangerous action"), approved=False)
+    check("does not run a rejected call", "Ran:" not in result(reply), reply)
+    check("goes on after a rejection", text(reply) == "Done.", reply)
+
+
+def ask(path: Path, size: int) -> None:
+    """Have a run stop for approval, and write down the turn."""
+    turn = Turn("@alice: Run a dangerous action".ljust(size, "."))
+    path.write_text(json.dumps(vars(turn)))
+
+
+def resume(path: Path) -> None:
+    """Answer the turn that was written down, and then answer it again."""
+    turn = Turn.read(path)
+    reply = answer(turn, approved=True)
+    check("resumes in another process", "Ran: restart staging" in result(reply), reply)
+    check("goes on after resuming", text(reply) == "Done.", reply)
+    reply = answer(turn, approved=True)
+    check("does not run an approved call again", "Ran:" not in result(reply), reply)
+
+
+match sys.argv[2:]:
+    case []:
+        converse()
+    case ["ask", file, *size]:
+        ask(Path(file), int(size[0]) if size else 0)
+    case ["resume", file]:
+        resume(Path(file))
+    case _:
+        sys.exit(__doc__)
