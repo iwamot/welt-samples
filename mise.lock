@@ -1116,6 +1116,15 @@ aube = { path = ".mise/locks/npm-copilotkit-aimock/1.62.0", digest = "sha256:8e0
 backend = "npm:@copilotkit/aimock"
 specifiers = ["1.62.0"]
 
+[[tools."pipx:moto"]]
+version = "5.2.7"
+backend = "pipx:moto"
+specifiers = ["5.2.7"]
+uv = { path = ".mise/locks/pipx-moto/5.2.7~1136b74b", digest = "sha256:604fa0412ff6c2f847a38799744bd881fd667664cedb2531b41712358c933bfd" }
+
+[tools."pipx:moto".options]
+extras = "server"
+
 [[tools.python]]
 version = "3.14.11"
 backend = "core:python"

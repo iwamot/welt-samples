@@ -94,6 +94,8 @@ def build_checkpointer() -> BaseCheckpointSaver[str]:
         return InMemorySaver()
     return DynamoDBSaver(
         _table,
+        # boto3 does not read AWS_REGION, which langchain-aws calls the model with.
+        region_name=os.environ.get("AWS_REGION") or None,
         ttl_seconds=7 * 24 * 60 * 60,
         # An item holds up to 400 KB, which an attached file can exceed.
         s3_offload_config={"bucket_name": _bucket} if _bucket else None,
