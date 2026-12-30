@@ -38,7 +38,13 @@ from openai import AsyncOpenAI
 set_tracing_disabled(True)
 
 _model_id = os.environ.get("MODEL_ID") or "google.gemma-4-31b"
-_region = os.environ.get("BEDROCK_REGION") or boto3.Session().region_name or "us-east-1"
+_region = (
+    os.environ.get("BEDROCK_REGION")
+    # boto3 does not read AWS_REGION.
+    or os.environ.get("AWS_REGION")
+    or boto3.Session().region_name
+    or "us-east-1"
+)
 # Another OpenAI-compatible endpoint in place of bedrock-mantle, when set.
 _base_url = (
     os.environ.get("OPENAI_BASE_URL")

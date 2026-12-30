@@ -37,7 +37,7 @@ for project in */pyproject.toml; do
     uv audit --project "$sample" --locked
   fi
   ty check --project "$sample" --error-on-warning
-  check/sample.sh "$sample"
+  check/sample-e2e.sh "$sample"
 done
 ruff check --fix
 ruff format
@@ -49,7 +49,7 @@ mise run licenses node '(Apache-2.0 AND BSD-3-Clause)'
 aube audit --fix update --ignore-unfixable
 aube -r run typecheck
 for project in */package.json; do
-  check/sample.sh "${project%/*}"
+  check/sample-e2e.sh "${project%/*}"
 done
 biome check --write
 

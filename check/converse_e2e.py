@@ -1,6 +1,6 @@
 """Talk to a running sample as Welt does, and fail where a reply falls short.
 
-Usage: python check/converse.py PORT [ask FILE [SIZE] | resume FILE]
+Usage: python check/converse_e2e.py PORT [ask FILE [SIZE] | resume FILE]
 
 `ask` has a run stop for approval and writes it to FILE, SIZE characters long,
 and `resume` answers it, from another process of the sample if it was started
@@ -11,13 +11,44 @@ import json
 import sys
 from http.client import HTTPConnection
 from pathlib import Path
-from typing import Self
+from typing import NotRequired, Self, TypedDict
 from uuid import uuid4
 
 PORT = int(sys.argv[1])
 
 
-def send(thread: str, **run: object) -> list[dict]:
+class Schema(TypedDict):
+    """What an approval may be answered with."""
+
+    properties: dict[str, dict[str, str]]
+
+
+class Interrupt(TypedDict):
+    """An approval that a run stopped for."""
+
+    id: str
+    responseSchema: NotRequired[Schema | None]
+
+
+class Outcome(TypedDict):
+    """How a run ended."""
+
+    interrupts: NotRequired[list[Interrupt]]
+
+
+class Event(TypedDict):
+    """What this check reads of an AG-UI event."""
+
+    type: str
+    name: NotRequired[str]
+    value: NotRequired[dict[str, str]]
+    content: NotRequired[str]
+    delta: NotRequired[str | None]
+    messages: NotRequired[list[dict[str, object]]]
+    outcome: NotRequired[Outcome | None]
+
+
+def send(thread: str, **run: object) -> list[Event]:
     """Ask for a run in a thread, and give the events of its reply."""
     body = {
         "threadId": thread,
@@ -52,7 +83,7 @@ class Turn:
         return turn
 
 
-def answer(turn: Turn, approved: bool) -> list[dict]:
+def answer(turn: Turn, approved: bool) -> list[Event]:
     """Answer the approval a turn ended with.
 
     Welt sends the conversation again, and after it the messages of the run
@@ -88,18 +119,18 @@ def answer(turn: Turn, approved: bool) -> list[dict]:
     return send(turn.thread, messages=turn.sent + held, resume=[response])
 
 
-def result(events: list[dict]) -> str:
+def result(events: list[Event]) -> str:
     """Give what the tools returned in a reply."""
     return "".join(e["content"] for e in events if e["type"] == "TOOL_CALL_RESULT")
 
 
-def text(events: list[dict]) -> str:
+def text(events: list[Event]) -> str:
     """Give the text of a reply."""
     kinds = ("TEXT_MESSAGE_CONTENT", "TEXT_MESSAGE_CHUNK")
     return "".join(e.get("delta") or "" for e in events if e["type"] in kinds)
 
 
-def check(what: str, passed: bool, events: list[dict]) -> None:
+def check(what: str, passed: bool, events: list[Event]) -> None:
     """Stop with the events if something is not as it should be."""
     if not passed:
         sys.exit(f"FAIL: {what}\n" + "\n".join(json.dumps(e) for e in events))

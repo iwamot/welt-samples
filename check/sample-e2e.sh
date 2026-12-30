@@ -1,6 +1,6 @@
 #!/bin/bash
 # Check that a sample holds a conversation, with a scripted model.
-# Usage: check/sample.sh <sample>
+# Usage: check/sample-e2e.sh <sample>
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -93,7 +93,7 @@ stop_sample() {
 }
 
 converse() {
-  if ! python check/converse.py "$agent_port" "$@"; then
+  if ! python check/converse_e2e.py "$agent_port" "$@"; then
     cat "$work/agent.log" >&2
     exit 1
   fi

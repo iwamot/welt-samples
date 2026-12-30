@@ -13,6 +13,7 @@ import {
   type BaseEvent,
   type CustomEvent,
   EventType,
+  type RunAgentInput,
   type ToolCallResultEvent,
 } from "@ag-ui/core";
 import { RunAgentInputSchema } from "@ag-ui/core/schemas";
@@ -163,7 +164,15 @@ const server = createServer(async (request, response) => {
     response.writeHead(404).end();
     return;
   }
-  const input = RunAgentInputSchema.parse(await json(request));
+  let input: RunAgentInput;
+  try {
+    input = RunAgentInputSchema.parse(await json(request));
+  } catch (error) {
+    // Not a run, or its sender left before the end of it.
+    console.error(error);
+    response.writeHead(400).end();
+    return;
+  }
   const encoder = new EventEncoder();
   response.setHeader("Content-Type", encoder.getContentType());
   const agent = new MastraAgent({ agent: mastra.getAgent("weltExample") });
