@@ -177,6 +177,9 @@ agent = StrandsAgent(
     name="welt_example",
     config=StrandsAgentConfig(
         thread_agent_kwargs=plugins_of,
+        # Welt starts a thread for every turn, so one whose run has ended is let
+        # go when the next starts. One that waits for approval is kept.
+        thread_idle_timeout=0,
         tool_behaviors={
             "create_sample_file": ToolBehavior(custom_result_handler=send_sample_file),
             # Asks for approval before the tool runs, which Welt shows as

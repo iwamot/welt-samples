@@ -11,7 +11,7 @@ from collections.abc import AsyncGenerator
 from datetime import UTC, datetime
 
 import uvicorn
-from ag_ui.core import RunAgentInput
+from ag_ui.core import EventType, RunAgentInput, RunErrorEvent
 from ag_ui_langgraph import LangGraphAgent, add_langgraph_fastapi_endpoint
 from ag_ui_langgraph.agent import ProcessedEvents
 from fastapi import FastAPI
@@ -131,12 +131,17 @@ class ExampleAgent(LangGraphAgent):
         Yields:
             ProcessedEvents: The run's AG-UI events.
         """
+        config: RunnableConfig = {"configurable": {"thread_id": input.thread_id}}
+        # LangGraph would call the model with an answer that nothing waits for.
+        if input.resume and not (await self.graph.aget_state(config)).interrupts:
+            yield RunErrorEvent(
+                type=EventType.RUN_ERROR,
+                message="The run is no longer waiting for an answer.",
+            )
+            return
         async for event in super().run(input):
             yield event
-        state = await self.graph.aget_state(
-            {"configurable": {"thread_id": input.thread_id}}
-        )
-        if not state.interrupts:
+        if not (await self.graph.aget_state(config)).interrupts:
             await checkpointer.adelete_thread(input.thread_id)
 
 
