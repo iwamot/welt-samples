@@ -14,7 +14,13 @@ import {
   type ToolResultContext,
 } from "@ag-ui/aws-strands";
 import { createStrandsApp } from "@ag-ui/aws-strands/server";
-import { type CustomEvent, EventType } from "@ag-ui/core";
+import {
+  type BaseEvent,
+  type CustomEvent,
+  EventType,
+  type RunAgentInput,
+  type RunFinishedEvent,
+} from "@ag-ui/core";
 import {
   Agent,
   BedrockModel,
@@ -121,7 +127,37 @@ function pausedRuns(bucketName: string): StrandsAgentConfig {
   };
 }
 
-const agent = new StrandsAgent({
+// The agents of the threads, which @ag-ui/aws-strands adds to and never takes
+// from.
+const agents = new Map<string, Agent>();
+
+const isRunFinished = (event: BaseEvent): event is RunFinishedEvent =>
+  event.type === EventType.RUN_FINISHED;
+
+/** An agent that keeps a thread only while it waits for approval. */
+class ExampleAgent extends StrandsAgent {
+  /**
+   * Run a turn, and drop its thread if it finished.
+   *
+   * Welt starts a thread for every turn, and comes back to one only with an
+   * answer.
+   */
+  override async *run(input: RunAgentInput): AsyncGenerator<BaseEvent> {
+    let finished = false;
+    try {
+      for await (const event of super.run(input)) {
+        finished = isRunFinished(event) && event.outcome?.type !== "interrupt";
+        yield event;
+      }
+    } finally {
+      if (finished) {
+        agents.delete(input.threadId);
+      }
+    }
+  }
+}
+
+const agent = new ExampleAgent({
   agent: new Agent({
     model: new BedrockModel({ modelId, ...(region ? { region } : {}) }),
     systemPrompt: SYSTEM_PROMPT,
@@ -129,6 +165,7 @@ const agent = new StrandsAgent({
     printer: false,
   }),
   name: "welt_example",
+  agentsByThread: agents,
   config: {
     ...(bucket ? pausedRuns(bucket) : {}),
     toolBehaviors: {
