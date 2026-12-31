@@ -28,14 +28,7 @@ for project in */pyproject.toml; do
   else
     UV_PROJECT="$sample" mise run licenses python
   fi
-  if [[ "$sample" == langgraph-py ]]; then
-    # orjson (via langgraph-sdk and langsmith): no fixed version published yet.
-    uv audit --project "$sample" --locked \
-      --ignore-until-fixed PYSEC-2026-4403 --ignore-until-fixed PYSEC-2026-4404 \
-      --ignore-until-fixed PYSEC-2026-4405 --ignore-until-fixed PYSEC-2026-4406
-  else
-    uv audit --project "$sample" --locked
-  fi
+  uv audit --project "$sample" --locked
   ty check --project "$sample" --error-on-warning
   check/sample-e2e.sh "$sample"
 done
