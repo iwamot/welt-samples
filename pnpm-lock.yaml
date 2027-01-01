@@ -20,8 +20,8 @@ importers:
         specifier: 1.0.9
         version: 1.0.9(zod@4.6.7)
       '@ag-ui/mastra':
-        specifier: 2.1.1
-        version: 2.1.1(@ag-ui/client@1.0.9(zod@4.6.7))(@ag-ui/core@1.0.9(zod@4.6.7))(@mastra/client-js@1.66.1(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(rxjs@7.8.1)(zod@4.6.7))(@mastra/core@1.91.0(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(rxjs@7.8.1)(zod@4.6.7))
+        specifier: 2.2.0
+        version: 2.2.0(@ag-ui/client@1.0.9(zod@4.6.7))(@ag-ui/core@1.0.9(zod@4.6.7))(@mastra/client-js@1.66.1(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(rxjs@7.8.1)(zod@4.6.7))(@mastra/core@1.91.0(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(rxjs@7.8.1)(zod@4.6.7))
       '@ai-sdk/amazon-bedrock':
         specifier: 5.0.173
         version: 5.0.173(zod@4.6.7)
@@ -160,8 +160,8 @@ packages:
     peerDependencies:
       zod: ^3.25.18 || ^4.0.0
 
-  '@ag-ui/mastra@2.1.1':
-    resolution: {integrity: sha512-yEeusHfii1KEUm4V1bsguzh+zQwH5sUGRlHi73YWIIJWCy5H5xFW5VqE5KICVL1vEUQSnibvDkkQ+I/2DYtZiA==}
+  '@ag-ui/mastra@2.2.0':
+    resolution: {integrity: sha512-RY8d3Oa8fROA3i2tGzLHyuTKvTEyB7+4NzGgDkbJGsSk/qN1mcc8HuHb6N3xpuT18QWHN+SpLQNs0pG0FvJaoQ==}
     peerDependencies:
       '@ag-ui/client': '>=1.0.0'
       '@ag-ui/core': '>=1.0.0'
@@ -1031,9 +1031,6 @@ packages:
   extend@3.0.2:
     resolution: {integrity: sha512-fjquC59cD7CyW6urNXK0FBufkZcoiGG80wTuPujX590cB5Ttln20E2UB4S/WARVqhXffZl2LNgS+gQdPIIim/g==}
 
-  fast-json-patch@3.1.2:
-    resolution: {integrity: sha512-Dhr5mVii8hIvjkp0Xdrun9B3GlXe3j+L4Ymv8J0h3Di996xoBi8qSDQ/sqSNKZd1NEqx55ZfcseG1MphW7MkHg==}
-
   fast-json-patch@3.2.0:
     resolution: {integrity: sha512-JQ78E0/weVAUtOee0I+slR2iSdCVy6X88YHHYe5iBQB/QBD61mjYa9DZ0JZexBPoBrf0saegEDmvb26me4FksQ==}
 
@@ -1640,13 +1637,13 @@ snapshots:
       '@ag-ui/proto': 1.0.9(zod@4.6.7)
       zod: 4.6.7
 
-  '@ag-ui/mastra@2.1.1(@ag-ui/client@1.0.9(zod@4.6.7))(@ag-ui/core@1.0.9(zod@4.6.7))(@mastra/client-js@1.66.1(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(rxjs@7.8.1)(zod@4.6.7))(@mastra/core@1.91.0(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(rxjs@7.8.1)(zod@4.6.7))':
+  '@ag-ui/mastra@2.2.0(@ag-ui/client@1.0.9(zod@4.6.7))(@ag-ui/core@1.0.9(zod@4.6.7))(@mastra/client-js@1.66.1(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(rxjs@7.8.1)(zod@4.6.7))(@mastra/core@1.91.0(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(rxjs@7.8.1)(zod@4.6.7))':
     dependencies:
       '@ag-ui/a2ui-toolkit': 0.0.5
       '@ag-ui/client': 1.0.9(zod@4.6.7)
       '@ag-ui/core': 1.0.9(zod@4.6.7)
       '@mastra/core': 1.91.0(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(rxjs@7.8.1)(zod@4.6.7)
-      fast-json-patch: 3.1.2
+      fast-json-patch: 3.2.0
       rxjs: 7.8.1
       zod: 4.6.7
     optionalDependencies:
@@ -2792,8 +2789,6 @@ snapshots:
       - supports-color
 
   extend@3.0.2: {}
-
-  fast-json-patch@3.1.2: {}
 
   fast-json-patch@3.2.0: {}
 
