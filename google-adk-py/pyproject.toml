@@ -3,7 +3,7 @@ name = "welt-sample-google-adk-py"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
-    "ag-ui-adk==0.15.1",
+    "ag-ui-adk==0.16.0",
     "boto3[crt]==1.45.10",
     "fastapi==0.170.8",
     "google-adk==2.17.1",

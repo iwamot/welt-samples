@@ -55,7 +55,7 @@ wheels = [
 
 [[package]]
 name = "ag-ui-adk"
-version = "0.15.1"
+version = "0.16.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "a2ui-agent-sdk" },
@@ -70,9 +70,9 @@ dependencies = [
     { name = "sse-starlette" },
     { name = "uvicorn" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e3/ba/09635f7d0bc5f3542078bdb0e6105914da00b4e18cab2f0d873e1e9d22f8/ag_ui_adk-0.15.1.tar.gz", hash = "sha256:093328a94e3c239061584a50607d4f289cd60246833ffdf0a74c8fb90681e704", size = 155189, upload-time = "2026-12-01T23:01:45.864Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1d/b8/fc0c599800151a7808fcddeaba5361793f3bfcf6dd393ca5b8894f10f40c/ag_ui_adk-0.16.0.tar.gz", hash = "sha256:02eaad21e2cc6c1a2a91b99fae6f75d29600825449bd38160afde5a7ea183e7c", size = 158266, upload-time = "2026-12-30T18:44:30.22Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/03/45/9c61061ca8dcef66e5701b62d65d5c86a822ed09943a9b8d981788391634/ag_ui_adk-0.15.1-py3-none-any.whl", hash = "sha256:638b93aa0e427c771b41fcc6f192c8ba288aadfb92e5a3e3c9023c2ebc975a74", size = 157488, upload-time = "2026-12-01T23:01:44.853Z" },
+    { url = "https://files.pythonhosted.org/packages/29/04/174f6db33a645963e18a8e7e980c1696ba449d0d82342fde8856f7d132b0/ag_ui_adk-0.16.0-py3-none-any.whl", hash = "sha256:e33408126cb416bf8454f9adc7f461216dc31ae88a6aa0ac4f4b480411c3132a", size = 160642, upload-time = "2026-12-30T18:44:29.1Z" },
 ]
 
 [[package]]
@@ -2167,7 +2167,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "ag-ui-adk", specifier = "==0.15.1" },
+    { name = "ag-ui-adk", specifier = "==0.16.0" },
     { name = "boto3", extras = ["crt"], specifier = "==1.45.10" },
     { name = "fastapi", specifier = "==0.170.8" },
     { name = "google-adk", specifier = "==2.17.1" },
